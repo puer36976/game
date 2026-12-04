@@ -158,6 +158,19 @@
 .stage.is-controls-separated .click-challenge{top:78%;width:90%;padding:8px;z-index:18;}
 .stage.is-controls-separated .badges{top:57%!important;left:50%;width:90%;max-width:none;transform:translateX(-50%);}
 @media(max-width:700px){.stage.is-controls-separated .scene-world{height:54%!important}.stage.is-controls-separated .status-panel{top:calc(54% + 4px)!important;max-height:13%!important}.stage.is-controls-separated .options{top:73%!important;max-height:17%!important}.stage.is-controls-separated .dialogue{min-height:19%!important;max-height:22%!important}}
+/* V0.4.26: separated layout activation and stable control-zone placement */
+.stage.is-controls-separated{position:relative;overflow:hidden;}
+.stage.is-controls-separated .scene-world{position:absolute!important;left:0!important;top:0!important;right:0!important;bottom:auto!important;width:100%!important;height:54%!important;transform:none!important;overflow:hidden!important;}
+.stage.is-controls-separated #bg,.stage.is-controls-separated #characterSlot{inset:0!important;width:100%!important;height:100%!important;}
+.stage.is-controls-separated .status-panel{position:absolute!important;left:8px!important;right:112px!important;top:calc(54% + 7px)!important;bottom:auto!important;width:auto!important;max-width:none!important;max-height:13%!important;overflow:auto!important;z-index:32!important;}
+.stage.is-controls-separated .game-menu-trigger{position:absolute!important;top:calc(54% + 7px)!important;right:8px!important;z-index:45!important;}
+.stage.is-controls-separated .options{position:absolute!important;left:50%!important;top:73%!important;bottom:auto!important;transform:translate(-50%,-50%)!important;width:94%!important;max-width:none!important;max-height:17%!important;overflow:auto!important;z-index:34!important;}
+.stage.is-controls-separated .dialogue{position:absolute!important;left:2%!important;right:2%!important;top:auto!important;bottom:2%!important;width:96%!important;min-height:19%!important;max-height:22%!important;overflow:auto!important;z-index:36!important;}
+.stage.is-controls-separated .dialogue-visibility-toggle{position:absolute!important;left:8px!important;bottom:calc(2% + 4px)!important;z-index:40!important;}
+.stage.is-controls-separated .hint{top:78%!important;bottom:auto!important;z-index:42!important;}
+.stage.is-controls-separated .badges{top:56%!important;left:50%!important;width:90%!important;max-width:none!important;transform:translateX(-50%)!important;z-index:33!important;}
+.stage.is-controls-separated .click-challenge{top:77%!important;z-index:38!important;}
+
 
 </style></head><body>
 <div class="start-screen" id="startScreen"><section class="start-card">
@@ -320,6 +333,9 @@ function applyOrientationLayout() {
   stage.style.flex='0 0 auto';
   stage.classList.toggle('is-portrait', orientationMode === 'portrait');
   stage.classList.toggle('is-square', Math.abs(ratio - 1) < 0.02);
+  // V0.4.26: actually activate the separated scene/control layout. The previous
+  // release shipped the CSS but never toggled this class on the standalone stage.
+  stage.classList.toggle('is-controls-separated', playerSettings.controlLayout === 'separated');
   applySceneWorldLayout(stage, $('sceneWorld'), P.settings?.width, P.settings?.height);
   layoutAdaptivePropertyBars();
   const button = $('menuOrientationBtn');
