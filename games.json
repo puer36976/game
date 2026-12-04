@@ -1,5 +1,12 @@
 [
   {
+    "id": "game1",
+    "title": "魔王的勇者养成计划",
+    "description": "",
+    "url": "./games/game1/",
+    "updatedAt": "2026-12-04T04:54:34.076Z"
+  },
+  {
     "id": "test",
     "title": "森林冒险",
     "description": "",
