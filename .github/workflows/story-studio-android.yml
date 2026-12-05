@@ -52,9 +52,7 @@ jobs:
           TAG="apk-$GAME_ID"
           gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --title "$GAME_ID Android APK" --notes "Automatically built by Story Studio. Deployment: $APP_VERSION"
           gh release upload "$TAG" android-wrapper/app/build/outputs/apk/debug/app-debug.apk --clobber
-          gh release edit "$TAG" --title "$GAME_ID Android APK ($APP_VERSION)" --notes "Game: $GAME_ID
-Deployment: $APP_VERSION
-This APK contains the game files available in the repository at build time."
+          gh release edit "$TAG" --title "$GAME_ID Android APK ($APP_VERSION)" --notes "Game: $GAME_ID | Deployment: $APP_VERSION | Offline game package"
       - uses: actions/upload-artifact@v4
         with:
           name: ${{ env.GAME_ID }}-android-apk-${{ env.APP_VERSION }}
