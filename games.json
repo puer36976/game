@@ -5,7 +5,8 @@
     "description": "",
     "url": "./games/game1/",
     "apkUrl": "https://github.com/puer36976/game/releases/download/apk-game1/app-debug.apk",
-    "updatedAt": "2026-12-05T17:11:55.717Z"
+    "updatedAt": "2026-12-05T17:11:55.717Z",
+    "deploymentVersion": "v2026.12.06.5"
   },
   {
     "id": "test",
