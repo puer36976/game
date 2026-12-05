@@ -223,6 +223,80 @@
  .stage.is-controls-separated #options.challenge-active .aim-dial{width:min(24vw,112px)!important;max-height:16vh!important}
 }
 
+
+/* V0.4.31: ending overlay must sit above separated-mode status/menu controls */
+.stage.is-controls-separated .endmask{
+  z-index:120!important;
+  display:grid;
+  place-items:center;
+  padding:clamp(10px,3vw,24px);
+  overflow:auto;
+  pointer-events:auto;
+}
+.stage.is-controls-separated .endmask[hidden]{display:none!important}
+.stage.is-controls-separated .endcard{
+  position:relative;
+  z-index:121;
+  width:min(92%,560px);
+  max-width:100%;
+  max-height:calc(100% - 12px);
+  overflow:auto;
+  padding:clamp(14px,3vw,24px);
+  box-sizing:border-box;
+  pointer-events:auto;
+}
+.stage.is-controls-separated .endcard h2{margin:0 0 8px}
+.stage.is-controls-separated .endcard p{margin:0 0 14px;line-height:1.55;overflow-wrap:anywhere}
+.stage.is-controls-separated .end-actions{
+  display:flex;justify-content:center;gap:8px;flex-wrap:wrap;
+}
+.stage.is-controls-separated .end-actions .btn{min-height:42px;touch-action:manipulation}
+
+
+/* V0.4.32: give portrait separated controls more vertical room */
+@media (max-width:700px) and (orientation:portrait){
+ .stage.is-portrait.is-controls-separated .scene-world,
+ .stage.is-controls-separated.is-portrait .scene-world{
+   height:46%!important;
+ }
+ .stage.is-portrait.is-controls-separated .status-panel,
+ .stage.is-controls-separated.is-portrait .status-panel{
+   top:calc(46% + 6px)!important;
+   max-height:16%!important;
+ }
+ .stage.is-portrait.is-controls-separated .game-menu-trigger,
+ .stage.is-controls-separated.is-portrait .game-menu-trigger{
+   top:calc(46% + 6px)!important;
+ }
+ .stage.is-portrait.is-controls-separated .options,
+ .stage.is-controls-separated.is-portrait .options{
+   top:68%!important;
+   max-height:21%!important;
+   gap:6px!important;
+ }
+ .stage.is-portrait.is-controls-separated .option,
+ .stage.is-controls-separated.is-portrait .option{
+   padding:8px 11px!important;
+   min-height:38px!important;
+   font-size:clamp(12px,3.2vw,15px)!important;
+ }
+ .stage.is-portrait.is-controls-separated .dialogue,
+ .stage.is-controls-separated.is-portrait .dialogue{
+   min-height:23%!important;
+   max-height:27%!important;
+   padding:9px 11px 34px!important;
+ }
+ .stage.is-portrait.is-controls-separated .dialogue-visibility-toggle,
+ .stage.is-controls-separated.is-portrait .dialogue-visibility-toggle{
+   bottom:calc(2% + 5px)!important;
+ }
+ .stage.is-portrait.is-controls-separated .badges,
+ .stage.is-controls-separated.is-portrait .badges{
+   top:48%!important;
+ }
+}
+/* Keep challenge-specific space allocation unchanged; only enlarge the normal portrait control zone. */
+
 </style></head><body>
 <div class="start-screen" id="startScreen"><section class="start-card">
   <h1 id="startGameTitle">魔王的勇者养成计划</h1><p id="startScreenMessage">一段故事，等待你的选择</p>
