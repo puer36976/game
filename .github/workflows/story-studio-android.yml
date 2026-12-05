@@ -53,6 +53,32 @@ jobs:
           gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --title "$GAME_ID Android APK" --notes "Automatically built by Story Studio. Deployment: $APP_VERSION"
           gh release upload "$TAG" android-wrapper/app/build/outputs/apk/debug/app-debug.apk --clobber
           gh release edit "$TAG" --title "$GAME_ID Android APK ($APP_VERSION)" --notes "Game: $GAME_ID | Deployment: $APP_VERSION | Offline game package"
+      - name: Mark APK download as ready
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          API="repos/$GITHUB_REPOSITORY/contents/games.json"
+          CURRENT=$(gh api "$API?ref=$GITHUB_REF_NAME")
+          SHA=$(printf '%s' "$CURRENT" | jq -r .sha)
+          RAW=$(printf '%s' "$CURRENT" | jq -r .content | base64 -d)
+          URL="https://github.com/$GITHUB_REPOSITORY/releases/download/apk-$GAME_ID/app-debug.apk?download=1"
+          UPDATED=$(printf '%s' "$RAW" | jq --arg id "$GAME_ID" --arg url "$URL" --arg ver "$APP_VERSION" 'map(if .id == $id then .apkStatus="ready" | .apkUrl=$url | .apkVersion=$ver else . end)')
+          ENCODED=$(printf '%s' "$UPDATED" | base64 -w 0)
+          gh api "$API" -X PUT -f message="Mark $GAME_ID APK ready ($APP_VERSION)" -f content="$ENCODED" -f sha="$SHA" -f branch="$GITHUB_REF_NAME"
+      - name: Mark APK build as failed
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          API="repos/$GITHUB_REPOSITORY/contents/games.json"
+          CURRENT=$(gh api "$API?ref=$GITHUB_REF_NAME")
+          SHA=$(printf '%s' "$CURRENT" | jq -r .sha)
+          RAW=$(printf '%s' "$CURRENT" | jq -r .content | base64 -d)
+          UPDATED=$(printf '%s' "$RAW" | jq --arg id "$GAME_ID" 'map(if .id == $id then .apkStatus="failed" | del(.apkUrl) else . end)')
+          ENCODED=$(printf '%s' "$UPDATED" | base64 -w 0)
+          gh api "$API" -X PUT -f message="Mark $GAME_ID APK build failed ($APP_VERSION)" -f content="$ENCODED" -f sha="$SHA" -f branch="$GITHUB_REF_NAME"
       - uses: actions/upload-artifact@v4
         with:
           name: ${{ env.GAME_ID }}-android-apk-${{ env.APP_VERSION }}
