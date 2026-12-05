@@ -5,7 +5,7 @@
     "description": "",
     "url": "./games/game1/",
     "updatedAt": "2026-12-05T17:32:30.138Z",
-    "apkStatus": "building",
+    "apkStatus": "failed",
     "deploymentVersion": "v2026.12.06.7"
   },
   {
