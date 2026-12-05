@@ -1,0 +1,5 @@
+plugins { id 'com.android.application' }
+def gid = System.getenv('GAME_ID') ?: 'game'
+def safeId = gid.replaceAll('[^A-Za-z0-9_]', '_')
+def appVersion = System.getenv('APP_VERSION') ?: '1.0'
+android { namespace 'com.storystudio.game'; compileSdk 35; defaultConfig { applicationId "com.storystudio.game.g${safeId}"; minSdk 23; targetSdk 35; versionCode (System.getenv('VERSION_CODE') ?: '1').toInteger(); versionName appVersion; buildConfigField 'String', 'GAME_ID', '"' + gid + '"' } ; buildFeatures { buildConfig true } }
